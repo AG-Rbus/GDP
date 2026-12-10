@@ -58,17 +58,20 @@ const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^
 const tallerActual = () => cfg.talleres.find(t => t.id === S.taller) || cfg.talleres[0];
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); }
 
-// ---------- Puntaje (mismo cálculo que el Excel: suma; si todo es NA la misión queda vacía) ----------
+// ---------- Puntaje ----------
+// Misión = puntos obtenidos / puntos posibles de las preguntas que aplican, en %.
+// Las NA no cuentan: 20+20+20+NA+20 = 80 de 80 posibles = 100 %. Todo NA -> misión vacía.
 const maxPreg = (m, p) => p.sino ? 'SI' : m.esc[2];
+const maxPuntos = (m, p) => p.sino ? 20 : m.esc[2];
 function puntajeMision(m, ev) {
-  let suma = 0, alguna = false;
+  let suma = 0, posible = 0;
   for (const p of m.preg) {
     const v = ev.resp[m.id][p.id].v;
     if (v == null || v === 'NA') continue;
-    alguna = true;
     suma += p.sino ? (v === 'SI' ? 20 : 0) : v;
+    posible += maxPuntos(m, p);
   }
-  return alguna ? suma : null;
+  return posible ? Math.round(suma / posible * 1000) / 10 : null;
 }
 const puntajes = ev => MISIONES.map(m => puntajeMision(m, ev));
 function total(ps) { const n = ps.filter(x => x != null); return n.length ? n.reduce((a, b) => a + b, 0) / n.length : null; }
@@ -195,8 +198,10 @@ function vArchivos() {
     <div class="banner ok">${a.files.length} ${a.files.length === 1 ? 'archivo listo' : 'archivos listos'} para guardar</div>
     <div class="muted">Guardalos en OneDrive › GESTION DE PISO › EVIDENCIAS</div>
     ${a.files.map(f => `<div class="file">${f.name.endsWith('.csv') ? '📄' : '🖼'} ${esc(f.name)}</div>`).join('')}
+    ${a.puedeCompartir ? `<div class="banner mid" style="margin-top:14px"><b>Si OneDrive queda en negro</b><br>
+      Es la protección de la cuenta de la empresa, que no recibe archivos desde este navegador. Tocá <b>Descargar</b> y después, en la app de OneDrive (cuenta de la empresa): <b>+ › Subir</b> y elegí los archivos de Descargas. No los guardes en una cuenta personal.</div>` : ''}
     <div class="banner" style="background:var(--bg);margin-top:14px"><b>Después, en la PC</b><br>
-      1. Abrí el Excel y corré la macro ImportarEvaluaciones.<br>2. Revisá la vista previa.<br>3. Confirmá: se carga en la hoja del encargado y el CSV pasa a PROCESADAS.</div>
+      1. Abrí el Excel y corré la macro ImportarEvaluaciones.<br>2. Revisá la vista previa.<br>3. Confirmá: se agrega a la hoja Evaluaciones y el CSV pasa a PROCESADAS.</div>
   </div>
   <div class="foot">${a.puedeCompartir ? `<button class="btn pri" data-act="compartir">Compartir a OneDrive</button>` : ''}
     <button class="btn ${a.puedeCompartir ? '' : 'pri'}" data-act="descargar">Descargar</button></div>`;
@@ -325,7 +330,7 @@ const ACC = {
     ir('archivos');
   },
   compartir: async () => {
-    try { await navigator.share({ files: S.archivos.files, title: 'Evaluación gestión de piso' }); toast('Archivos compartidos'); }
+    try { await navigator.share({ files: S.archivos.files }); toast('Archivos compartidos'); }
     catch (e) { if (e.name !== 'AbortError') { toast('No se pudo compartir. Usá Descargar.'); } }
   },
   descargar: () => { descargar(S.archivos.files); toast('Descargando ' + S.archivos.files.length + ' archivos'); },
