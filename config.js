@@ -10,19 +10,20 @@ window.CONFIG = {
       id: "STE",
       nombre: "Stefani",
       encargados: [
-        { hoja: "GOMEZ", nombre: "Gómez, Hugo" },
-        { hoja: "PEREYRA", nombre: "Pereyra, Luis" },
-        { hoja: "SOSA", nombre: "Sosa, Marta" },
-        { hoja: "LEDESMA", nombre: "Ledesma, Raúl" },
-        { hoja: "RIOS", nombre: "Ríos, Ana" }
+        { hoja: "TARIFA", nombre: "Tarifa, Marcelo" },
+        { hoja: "MARIA", nombre: "Maria, Antonio" },
+        { hoja: "RAHI", nombre: "Rahi, Rodrigo" },
+        { hoja: "ACUÑA", nombre: "Acuña, Carlos" },
+        { hoja: "FALCON", nombre: "Falcon, Hernan" }
       ]
     },
     {
-      id: "NOR",
-      nombre: "Taller Norte (ejemplo)",
+      id: "LAQ",
+      nombre: "La Quinta",
       encargados: [
-        { hoja: "PAZ", nombre: "Paz, Carlos" },
-        { hoja: "VERA", nombre: "Vera, Julia" }
+        { hoja: "SOSA", nombre: "Sosa, Facundo" },
+        { hoja: "ACOSTA", nombre: "Acosta, Marcelo" },
+        { hoja: "CUEVA", nombre: "Cueva, Leonardo"}
       ]
     }
   ]
