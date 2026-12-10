@@ -23,7 +23,8 @@ window.CONFIG = {
       encargados: [
         { hoja: "SOSA", nombre: "Sosa, Facundo" },
         { hoja: "ACOSTA", nombre: "Acosta, Marcelo" },
-        { hoja: "CUEVA", nombre: "Cueva, Leonardo"}
+        { hoja: "CUEVA", nombre: "Cueva, Leonardo"},
+        { hoja: "SOTELO", nombre: "Sotelo, Jorge"}
       ]
     }
   ]
