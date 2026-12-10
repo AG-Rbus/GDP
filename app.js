@@ -278,7 +278,6 @@ function generarArchivos(ev) {
     nombresF.forEach((n, k) => files.push(new File([r.fotos[k].blob], n, { type: 'image/jpeg' })));
     det.push([ev.fecha, ev.taller, ev.hoja, m.n, p.t, r.v ?? '', r.c.trim(), nombresF.join(' ')].map(csvCampo).join(';'));
   });
-  files.splice(1, 0, new File([BOM + det.join('\r\n') + '\r\n'], `${base}_detalle.csv`, { type: 'text/csv' }));
   return files;
 }
 function descargar(files) {
